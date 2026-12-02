@@ -29,6 +29,12 @@ How each tweak works, and which Obsidian internals it relies on, is explained in
 
 The plugin has no build step: `main.js` is the source. Settings are saved by Obsidian in `data.json` next to it, which this repository does not track.
 
+## Upgrading from Interface Tweaks 2.10.x
+
+Sire Tweaks reads only its own `data.json`, so the settings of these tweaks saved by Interface Tweaks 2.10.x do not carry over: the plugin starts from its defaults. After the upgrade, set again in Settings > Sire Tweaks: Side figures with its Figure width and Gap between figure and text, Keep notes with side figures fully rendered, Left-align MOC notes, Hide img folders, Done marks, Exercise checks, Exercise counts, Ticket board button, Read-only ticket board and Compact Kanban lane headers.
+
+The old values stay in Interface Tweaks' `data.json`, unused by Interface Tweaks 3.x: the keys `sideFigures`, `figWidth`, `figGap`, `sideFiguresFullRender`, `mocLeftAlign`, `hideImgFolders`, `doneMarks`, `exerciseChecks`, `exerciseCounts`, `ticketBoardButton`, `ticketBoardLock` and `kanbanCompactHeader`.
+
 ## Where it is developed
 
 The plugin is developed inside the vault, in `.obsidian/plugins/obsidian-sire-tweaks/`. This repository is a copy synced from there; changes made here directly are overwritten by the next sync.

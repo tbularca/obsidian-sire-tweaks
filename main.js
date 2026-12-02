@@ -1,13 +1,13 @@
-/* Sire Tweaks (2026-12-02): the Obsidian tweaks built on this
-   vault's layout, each with a toggle in Settings > Sire Tweaks, one tab
+/* Vault Tweaks (2026-12-02): the Obsidian tweaks built on this
+   vault's layout, each with a toggle in Settings > Vault Tweaks, one tab
    per category. They were the "This vault" groups of Interface Tweaks
    (2026-11-07 to 2.10.3); the side figures come from the CSS snippet
    side-figures (2026-11-04).
 
    Split from Interface Tweaks 2.10.3 (2026-12-02, ticket #45) into
    three plugins: obsidian-interface-tweaks (Interface Tweaks, general
-   tweaks), obsidian-md-minimap (Markdown Minimap) and obsidian-sire-tweaks
-   (Sire Tweaks, the tweaks built on this vault's layout). Each works
+   tweaks), obsidian-md-minimap (Markdown Minimap) and obsidian-vault-tweaks
+   (Vault Tweaks, the tweaks built on this vault's layout). Each works
    alone. Code more than one of them uses is copied into each between
    "// ---- shared: <name>" marker comments and kept identical, which the
    vault's .verificare/plugin_shared_check.py checks.
@@ -81,7 +81,7 @@
    reads no file. A done_ex number the note no longer has is not counted.
 
    Ticket board (2026-11-27): .verificare/tickets.py rewrites
-   sire/tickets/ticket-queue.md, a board for the Kanban plugin, after every ticket
+   tickets/ticket-queue.md, a board for the Kanban plugin, after every ticket
    change. A ribbon button (and the command "Open the ticket board") brings
    an open board to the front or opens it in a new tab. The lock gives the
    board's Kanban view a class: CSS hides the edit controls and adds a
@@ -100,7 +100,7 @@
    before running it: a SyntaxError means broken code, while
    "ReferenceError: require is not defined" means the syntax is fine.
    The pure functions have gjs tests in the repository,
-   obsidian-sire-tweaks/tests/ (not tracked there):
+   obsidian-vault-tweaks/tests/ (not tracked there):
    tests/run_tests.sh [main.js] runs them, on this copy before an export.
    Every commit of the repository (the vault's .export/plugin_export.py
    makes them) raises the version in manifest.json, in "version" and at
@@ -109,16 +109,16 @@
    (1.1.0 -> 1.1.1). */
 const { Plugin, PluginSettingTab, Setting, MarkdownView, TFile, Notice, debounce, Modal, SearchComponent } = require("obsidian");
 
-// ---- shared: code-fence (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+// ---- shared: code-fence (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
 const CODE_FENCE = /^\s*(```|~~~)/; // inside a code block, # and --- are code, not structure
 // ---- end shared: code-fence ----
 
-// ---- shared: hide (keep identical in obsidian-interface-tweaks, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+// ---- shared: hide (keep identical in obsidian-interface-tweaks, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
 // CSS builder of a hide toggle: the rule that hides whatever the selector matches
 const hide = (selector) => () => `${selector} { display: none !important; }`;
 // ---- end shared: hide ----
 
-// ---- shared: requirements (keep identical in obsidian-interface-tweaks, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+// ---- shared: requirements (keep identical in obsidian-interface-tweaks, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
 /* Requirements (2026-12-01): a tweak that needs something outside
    this plugin lists it in `requires`. The settings tab ends the tweak's
    title with them in brackets, each followed by a green check when present
@@ -136,7 +136,7 @@ const communityPlugin = (id, name) => ({
 });
 // ---- end shared: requirements ----
 
-// ---- shared: styled-tooltips (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+// ---- shared: styled-tooltips (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
 /* Tooltips with a layout (2026-12-02): the word count's counts
    (obsidian-interface-tweaks) and the settings' full explanations. A tooltip's text is plain (setText,
    1.15.1 app.js), so its lines cannot be styled by CSS alone. A tooltip
@@ -209,7 +209,7 @@ class StyledTooltips {
 }
 // ---- end shared: styled-tooltips ----
 
-// ---- shared: settings-tab (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+// ---- shared: settings-tab (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
 /* The settings framework, the same in each plugin of the split (2026-12-02, ticket #45): a tab row of groups, info buttons, the
    reset-all modal, requirement lines. Each plugin defines, outside this
    block, GROUPS (its settings), ITEMS and DEFAULTS (built from GROUPS)
@@ -848,7 +848,7 @@ const vaultFile = (path) => ({
   isMet: (app) => app.vault.getAbstractFileByPath(path) instanceof TFile,
 });
 
-const BOARD_PATH = "sire/tickets/ticket-queue.md"; // written by .verificare/tickets.py (its BOARD_FILE)
+const BOARD_PATH = "tickets/ticket-queue.md"; // written by .verificare/tickets.py (its BOARD_FILE)
 
 const KANBAN_PLUGIN = communityPlugin("obsidian-kanban", "Kanban");
 const TICKET_BOARD_FILE = vaultFile(BOARD_PATH);
@@ -955,9 +955,9 @@ const GROUPS = [
         name: "Ticket board button",
         short: "A ribbon button that opens the ticket board.",
         desc: [
-          "A board icon in the left ribbon that opens the ticket queue's Kanban board (sire/tickets/ticket-queue.md).",
+          "A board icon in the left ribbon that opens the ticket queue's Kanban board (tickets/ticket-queue.md).",
           "",
-          "Needs the Kanban plugin and a board at sire/tickets/ticket-queue.md; the path is fixed in the plugin (BOARD_PATH).",
+          "Needs the Kanban plugin and a board at tickets/ticket-queue.md; the path is fixed in the plugin (BOARD_PATH).",
         ],
         requires: [KANBAN_PLUGIN, TICKET_BOARD_FILE],
       },
@@ -1003,7 +1003,7 @@ const DEFAULTS = Object.fromEntries([
   ...ITEMS.flatMap((item) => subSettings(item).map((sub) => [sub.key, sub.default])),
 ]);
 
-const STYLE_ID_PREFIX = "obsidian-sire-tweaks-"; // id of a tweak's <style> = prefix + its key
+const STYLE_ID_PREFIX = "obsidian-vault-tweaks-"; // id of a tweak's <style> = prefix + its key
 const BOARD_VIEW_TYPE = "kanban"; // the Kanban plugin's view type (main.js getViewType)
 const BOARD_ICON = "square-kanban"; // a Lucide icon Obsidian 1.15.1 ships (the Kanban plugin's own lucide-trello is not in it)
 const BOARD_LOCK_CLASS = "interface-tweaks-locked-board"; // on the board view while locked
@@ -1115,7 +1115,7 @@ function isPatchable(renderer) {
   return typeof renderer.renderExtraMinPx === "number" && typeof renderer.set === "function";
 }
 
-module.exports = class SireTweaks extends Plugin {
+module.exports = class VaultTweaks extends Plugin {
   // Start: load the settings, then set up every tweak
   async onload() {
     const data = (await this.loadData()) || {};
@@ -1144,7 +1144,7 @@ module.exports = class SireTweaks extends Plugin {
     this.app.workspace.onLayoutReady(() => this.apply());
   }
 
-  // ---- shared: plugin-settings (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+  // ---- shared: plugin-settings (keep identical in obsidian-interface-tweaks, obsidian-md-minimap, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
   // Add, refresh or remove the <style> element of every tweak that has CSS
   applyCss() {
     for (const item of ITEMS) {
@@ -1189,7 +1189,7 @@ module.exports = class SireTweaks extends Plugin {
     }
   }
 
-  // ---- shared: rerender-all (keep identical in obsidian-interface-tweaks, obsidian-sire-tweaks; .verificare/plugin_shared_check.py) ----
+  // ---- shared: rerender-all (keep identical in obsidian-interface-tweaks, obsidian-vault-tweaks; .verificare/plugin_shared_check.py) ----
   // Render every open note again in Reading view, which runs the post-processor again
   rerenderAll() {
     this.app.workspace.iterateAllLeaves((leaf) => {

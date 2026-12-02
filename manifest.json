@@ -1,6 +1,6 @@
 {
-  "id": "obsidian-sire-tweaks",
-  "name": "Sire Tweaks",
+  "id": "obsidian-vault-tweaks",
+  "name": "Vault Tweaks",
   "version": "1.0.1",
   "minAppVersion": "1.5.0",
   "description": "Tweaks built on this vault's layout: side figures, MOC notes, done marks, exercise checks and counts, the ticket board. Version 1.0.1.",
